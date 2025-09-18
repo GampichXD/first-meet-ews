@@ -1,0 +1,159 @@
+/* === GLOBAL STYLES (Sama seperti sebelumnya) === */
+:root {
+    --maroon: #C32F2E;
+    --white: #ffffff;
+    --dark-text: #333;
+    --gray-text: #555;
+    --header-height: 70px;
+    --success-green: #28a745;
+    --gray-disabled: #6c757d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; color: var(--dark-text); line-height: 1.7; }
+main { scroll-snap-type: y mandatory; overflow-y: scroll; height: 100vh; }
+h1, h2, h3, h4 { font-weight: 700; color: var(--maroon); }
+h1 { font-size: 3.5rem; } h2 { font-size: 2.8rem; } h3 { font-size: 1.5rem; }
+p { color: var(--gray-text); }
+section { min-height: 100vh; padding: calc(var(--header-height) + 50px) 5% 50px; display: flex; justify-content: center; align-items: center; width: 100%; overflow: hidden; scroll-snap-align: start; position: relative; }
+.content { max-width: 1100px; width: 100%; text-align: center; }
+
+/* Backgrounds (Sama seperti sebelumnya) */
+.bg-maroon { background-color: var(--maroon); color: var(--white); }
+.bg-maroon h1, .bg-maroon h2, .bg-maroon h3, .bg-maroon h4 { color: var(--white); }
+.bg-maroon p { color: rgba(255, 255, 255, 0.85); }
+
+/* === HEADER (Sama seperti sebelumnya) === */
+header { position: fixed; top: 0; left: 0; width: 100%; background-color: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; height: var(--header-height); }
+nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 100%; padding: 0 20px; }
+.nav-logo { font-size: 1.8rem; font-weight: 700; color: var(--maroon); text-decoration: none; }
+.nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--dark-text); font-weight: 600; padding: 10px; border-radius: 5px; transition: all 0.3s ease; }
+.nav-links a:hover, .nav-links a.active { color: var(--maroon); background-color: #fdf5f5; }
+.dropdown { position: relative; }
+.dropdown-content { display: none; position: absolute; top: 100%; left: 0; background-color: var(--white); min-width: 200px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); list-style: none; border-radius: 5px; z-index: 1; }
+.dropdown:hover .dropdown-content { display: block; }
+.dropdown-content li a { display: block; width: 100%; text-align: left; }
+.arrow { font-size: 0.7em; transition: transform 0.3s; }
+.dropdown:hover .arrow { transform: rotate(180deg); }
+.hamburger { display: none; cursor: pointer; }
+.hamburger .bar { display: block; width: 25px; height: 3px; margin: 5px auto; background-color: var(--dark-text); transition: all 0.3s ease-in-out; }
+
+/* === PERUBAHAN BARU === */
+.hero-emoji {
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+.logo-placeholder {
+    display: block;
+    margin: 0 auto 1.5rem auto;
+    border-radius: 10px;
+    background-color: #eee;
+}
+.misi-card ol {
+    text-align: left;
+    padding-left: 20px; /* Atur indentasi list */
+}
+
+
+/* === AKHIR PERUBAHAN BARU === */
+
+/* Sisa styling dari sebelumnya */
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid var(--maroon);
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+}
+.bg-maroon .about-card { background-color: rgba(255, 255, 255, 0.1); border-left: 5px solid var(--white); }
+.bg-maroon .about-card h4, .bg-maroon .about-card p, .bg-maroon .about-card li { color: var(--white); }
+.bg-maroon .motto { color: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.about-card { background: var(--white); padding: 2rem; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); border-left: 5px solid var(--maroon); transition: transform 0.3s ease; text-align: left; }
+.about-card:hover { transform: translateY(-5px); }
+.motto-card, .logo-card { grid-column: span 2; }
+.motto { font-size: 2.2rem; font-weight: 700; color: var(--maroon); text-align: center; }
+.wp-content { display: flex; align-items: center; justify-content: center; gap: 4rem; max-width: 1200px; }
+.wp-text, .wp-gif { flex: 1; }
+.wp-text { text-align: left; }
+.wp-text ul { list-style: none; padding-top: 1rem; }
+.wp-text ul li { padding: 10px; margin-bottom: 8px; border-radius: 5px; background: #f4f4f4; box-shadow: 0 2px 5px rgba(0,0,0,0.05); font-weight: 500; }
+.wp-gif img { max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+#wakil-ketua .wp-content, #bendahara .wp-content, #hrd .wp-content, #media .wp-content { flex-direction: row-reverse; }
+.bg-maroon .wp-text ul li { background: rgba(255, 255, 255, 0.1); color: var(--white); }
+.election-list, .election-list-card, #voting-list { margin-bottom: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+.aklamasi-row, .musyawarah-card { transition: all 0.3s ease; }
+.aklamasi-row, .voting-row { display: flex; gap: 10px; align-items: center; background: var(--white); padding: 10px; border-radius: 8px; color: var(--dark-text); }
+.aklamasi-row input, .aklamasi-row select, .voting-row input { padding: 8px; border: 1px solid #ccc; border-radius: 5px; flex-grow: 1; transition: all 0.3s ease; }
+.musyawarah-card { background: var(--white); padding: 1rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: left; color: var(--dark-text); }
+.approved { background-color: #e9f7ef !important; border-left: 5px solid var(--success-green); }
+.declined { background-color: #f8f9fa !important; opacity: 0.7; border-left: 5px solid var(--gray-disabled); }
+.declined input, .declined select { text-decoration: line-through; }
+.btn-action { padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; color: white; margin-left: 5px; }
+.btn-setuju { background: var(--success-green); }
+.btn-tolak { background: #ffc107; color: var(--dark-text) }
+.btn-ubah { background: #17a2b8; }
+.btn-hapus { background: var(--gray-disabled); }
+#voting-list { counter-reset: rank; }
+.voting-row { transition: all 0.5s ease-in-out; position: relative; padding-left: 40px; }
+.voting-row::before { counter-increment: rank; content: counter(rank); position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-weight: bold; color: var(--maroon); font-size: 1.2rem; }
+.points-input { width: 70px !important; }
+.tabs { margin-bottom: 2rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.tab-link { padding: 10px 20px; cursor: pointer; border: 2px solid var(--maroon); background: var(--white); color: var(--maroon); font-weight: 600; border-radius: 30px; transition: all 0.3s ease; }
+.tab-link:hover, .tab-link.active { background: var(--maroon); color: var(--white); }
+.tab-content { display: none; }
+.btn-add { width: 50px; height: 50px; border-radius: 50%; border: none; background: var(--maroon); color: white; font-size: 2rem; cursor: pointer; }
+.wheel-container { position: relative; width: 400px; height: 400px; margin: 0 auto; display: flex; justify-content: center; align-items: center; }
+.pointer-img { position: absolute; width: 60px; height: 60px; z-index: 10; }
+.btn-spin { position: absolute; width: 80px; height: 80px; border-radius: 50%; background: var(--white); border: 5px solid var(--dark-text); color: var(--maroon); font-weight: 700; font-size: 1.2rem; cursor: pointer; z-index: 11; }
+.wheel-controls { margin-top: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; max-width: 400px; margin-left: auto; margin-right: auto; }
+.wheel-controls textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; color: var(--dark-text); }
+.btn-primary { padding: 10px 20px; background: var(--maroon); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; }
+.bg-maroon .tab-link { border-color: var(--white); background-color: transparent; color: var(--white); }
+.bg-maroon .tab-link:hover, .bg-maroon .tab-link.active { background: var(--white); color: var(--maroon); }
+.bg-maroon .btn-add { background-color: var(--white); color: var(--maroon); }
+.bg-maroon .btn-primary { background: var(--white); color: var(--maroon); }
+
+/* === ANIMATIONS & RESPONSIVE (Copy from previous CSS) === */
+.fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 768px) {
+    html { scroll-snap-type: none; } /* Disable snap on mobile for better usability */
+    h1 { font-size: 2.5rem; } h2 { font-size: 2rem; }
+    .nav-links { position: fixed; top: 0; left: -100%; background: var(--white); flex-direction: column; width: 80%; height: 100vh; text-align: center; transition: 0.3s; gap: 0; align-items: flex-start; box-shadow: 5px 0 15px rgba(0,0,0,0.1); padding-top: var(--header-height); }
+    .nav-links.active { left: 0; }
+    .hamburger { display: block; z-index: 2; }
+    .nav-links > li > a, header.scrolled .nav-links > li > a { display: block; width: 100%; padding: 1rem 2rem; text-align: left; color: var(--navy); }
+    .dropdown { width: 100%; }
+    .dropdown .wp-parent { display: flex; justify-content: space-between; align-items: center; }
+    .dropdown-content { display: none; position: static; box-shadow: none; padding-left: 2rem; background-color: transparent; }
+    .dropdown.open .dropdown-content { display: block; }
+    .dropdown-content a { font-weight: 400; color: var(--gray-text) !important; }
+    .wp-content, #wakil-ketua .wp-content, #bendahara .wp-content, #hrd .wp-content, #media .wp-content { flex-direction: column; gap: 2rem; }
+}
+
+/* Other minor styles from previous version for election section */
+.election-list, .election-list-card, #voting-list { margin-bottom: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+.aklamasi-row, .voting-row { display: flex; gap: 10px; align-items: center; background: var(--white); padding: 10px; border-radius: 8px; color: var(--dark-text); }
+.aklamasi-row.declined input, .aklamasi-row.declined select { text-decoration: line-through; opacity: 0.6; }
+.aklamasi-row input, .aklamasi-row select, .voting-row input { padding: 8px; border: 1px solid #ccc; border-radius: 5px; flex-grow: 1; }
+.musyawarah-card { background: var(--white); padding: 1rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: left; color: var(--dark-text); }
+.btn-add { background: var(--maroon); width: 50px; height: 50px; border-radius: 50%; border: none; color: white; font-size: 2rem; cursor: pointer; }
+.btn-action { padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; color: white; }
+.btn-approve { background: #28a745; }
+.btn-decline { background: #dc3545; }
+.btn-delete { background: #6c757d; }
+.points-input { width: 70px !important; }
+.wheel-container { position: relative; width: 400px; height: 400px; margin: 0 auto; display: flex; justify-content: center; align-items: center; }
+.pointer-img { position: absolute; width: 60px; height: 60px; z-index: 10; }
+.btn-spin { position: absolute; width: 80px; height: 80px; border-radius: 50%; background: var(--white); border: 5px solid var(--dark-text); color: var(--maroon); font-weight: 700; font-size: 1.2rem; cursor: pointer; z-index: 11; }
+.wheel-controls { margin-top: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; max-width: 400px; margin-left: auto; margin-right: auto; }
+.wheel-controls textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+.btn-primary { padding: 10px 20px; background: var(--maroon); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; }
